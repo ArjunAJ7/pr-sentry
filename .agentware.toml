@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+pitch = "A PR review agent that treats every pull request as hostile: screens, reviews, sandbox-tests, and stops when it should."

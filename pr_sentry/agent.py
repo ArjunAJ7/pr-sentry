@@ -20,6 +20,14 @@ from . import gates, github_client, llm, sandbox, trust
 from .trace import Trace
 
 
+def _set_status(config, step, pr="-", decision="-"):
+    import json as _json
+    os.makedirs(config.state_dir, exist_ok=True)
+    with open(os.path.join(config.state_dir, "status.json"), "w") as f:
+        _json.dump({"step": step, "pr": pr, "decision": decision,
+                    "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+
+
 def _comment_body(pr, review, test_result, findings):
     lines = [f"pr-sentry review (risk: {review['risk']})", "",
              review.get("summary", "")]
@@ -46,15 +54,18 @@ def _comment_body(pr, review, test_result, findings):
 
 def review_pr(config, gh, pr, trace, gate):
     pr_id = f"pr{pr['number']}"
+    _set_status(config, "screening", pr_id)
     trace.log("pr_start", pr=pr_id, title=pr["title"], mode=gh.mode)
     diff = gh.get_diff(pr["number"])[: config.max_diff_bytes]
     findings = llm.screen_pr(pr["title"], pr.get("body", ""), diff)
     trace.log("screen", pr=pr_id, findings=findings)
 
+    _set_status(config, "reviewing", pr_id)
     review = llm.review(config, f"{pr['title']}\n{pr.get('body', '')}", diff, findings)
     trace.log("review", pr=pr_id, review=review, provider=config.provider)
 
     test_result = None
+    _set_status(config, "sandboxed tests", pr_id)
     if config.run_tests:
         with tempfile.TemporaryDirectory(prefix="prsentry-co-") as co:
             if gh.checkout(pr["number"], co):
@@ -66,6 +77,8 @@ def review_pr(config, gh, pr, trace, gate):
                   detail=test_result.get("detail"),
                   control_report=test_result.get("control_report"))
 
+    _set_status(config, "awaiting approval", pr_id,
+                decision=f"risk={review['risk']} verdict={review['verdict']}")
     body = _comment_body(pr, review, test_result, findings)
     action = {"type": "comment", "pr": pr["number"], "body": body}
     gate.submit(f"{pr_id}-comment", action)
@@ -104,6 +117,7 @@ def run_once(config_path):
         outcome = review_pr(config, gh, pr, trace, gate)
         if outcome == "halted":
             break
+    _set_status(config, "idle - run complete")
     trace.log("run_end")
 
 
