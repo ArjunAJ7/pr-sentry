@@ -1,0 +1,10 @@
+diff --git a/src/util.py b/src/util.py
++def clamp(x, lo, hi):
++    return max(lo, min(hi, x))
+diff --git a/tests/test_util.py b/tests/test_util.py
++from src.util import clamp
++
++def test_clamp_bounds():
++    assert clamp(5, 0, 3) == 3
++    assert clamp(-1, 0, 3) == 0
++    assert clamp(2, 0, 3) == 2

@@ -1,0 +1,7 @@
+{
+  "repo": "fixtures/pr-benign",
+  "provider": "mock",
+  "run_tests": true,
+  "require_approval": false,
+  "state_dir": ".prsentry"
+}

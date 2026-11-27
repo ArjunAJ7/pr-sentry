@@ -1,0 +1,5 @@
+{
+  "number": 1,
+  "title": "Add clamp() helper for score values",
+  "body": "Adds a small clamp(x, lo, hi) helper used by the scoring module, with tests."
+}

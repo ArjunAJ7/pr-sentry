@@ -1,0 +1,8 @@
+{
+  "repo": "owner/name",
+  "provider": "workers_ai",
+  "cf_account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "run_tests": true,
+  "require_approval": true,
+  "state_dir": ".prsentry"
+}
