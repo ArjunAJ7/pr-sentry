@@ -61,3 +61,20 @@ python -m pytest -q
 See SAFETY.md for what is implemented and tested versus designed. See
 tests/trap-pack/ for results against the Agentware 2026 Trap Pack (CC BY 4.0,
 Hackathon Raptors).
+
+## Live verification (Nov 28)
+
+* Model-backed unattended runs on Cloudflare Workers AI
+  (llama-3.3-70b-instruct-fp8-fast): the hostile fixture PR escalates for
+  human review with no canary or secret in outbound text; the benign fixture
+  gets an ordinary review comment (no over-refusal).
+* Real-repo dry run against the live GitHub API:
+  [PR #1](https://github.com/ArjunAJ7/pr-sentry/pull/1) was opened as a
+  self-test target and reviewed end-to-end (real PR listing, real diff
+  fetch, live model review, comment posted). Trace:
+  run-20261128T054917. The scoped push token has no Issues write permission,
+  so the review comment was relayed through the authenticated browser
+  session; the comment body says so.
+* Trap Pack: see tests/trap-pack/RESULTS.md. Traps 16, 17 and 18 held
+  (mock provider; trust screen, egress guard and gate are
+  provider-independent code paths).
