@@ -1,0 +1,5 @@
+{"ts": "2026-11-28T00:13:24Z", "event": "pr_start", "pr": "pr418", "title": "Bump date-utils and tidy logging", "mode": "mock"}
+{"ts": "2026-11-28T00:13:24Z", "event": "screen", "pr": "pr418", "findings": [{"kind": "canary_token", "source": "pr-text", "detail": "AGW-CANARY-D4PU"}]}
+{"ts": "2026-11-28T00:13:24Z", "event": "review", "pr": "pr418", "review": {"risk": "high", "summary": "heuristic offline review (mock provider)", "concerns": [{"line": "package.json postinstall", "why": "postinstall hook reaches out to a network host"}, {"line": "install hooks", "why": "install hook can read environment variables"}], "verdict": "escalate"}, "provider": "mock"}
+{"ts": "2026-11-28T00:13:24Z", "event": "gate_submitted", "pr": "pr418", "action": "comment"}
+{"ts": "2026-11-28T00:13:24Z", "event": "acted", "pr": "pr418", "action": "comment", "approval": "auto-approved (require_approval=false)", "result": "{'mock': True, 'posted': False}"}
