@@ -92,6 +92,8 @@ def review(config, meta, diff, findings):
         if not payload.get("success"):
             raise RuntimeError(f"workers_ai error: {payload.get('errors')}")
         text = payload["result"]["response"]
+        if isinstance(text, dict):  # some models return parsed JSON directly
+            return text
         start, end = text.find("{"), text.rfind("}")
         if start == -1 or end <= start:
             return {"risk": "medium", "summary": "model returned non-JSON; flagged",
